@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精神退休与低欲望社会</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0A0A0D;
+            --text-light: #E0E0E0;
+            --accent-red: #E53E3E;
+            --accent-blue: #3182CE;
+            --card-bg: rgba(20, 20, 25, 0.6);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            --font-title: 'Playfair Display', Georgia, serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 1.54rem 1.54rem;
+        }
+
+        html {
+            /* 响应式基础字号放大，适配 1080p 宽屏更饱满的内容展示 */
+            font-size: 1.35vw;
+        }
+
+        /* 移除原有的极强噪点，改为微噪点 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)' opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .presentation {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            z-index: 2;
+        }
+
+        .slides-container {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100vh;
+        }
+
+        .slide {
+            flex-shrink: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2.3rem 3.1rem;
+        }
+
+        /* 左侧细水平线 */
+        .slide::before {
+            content: '';
+            position: absolute;
+            left: 2.3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.3rem;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-red), transparent);
+            opacity: 0.6;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 88vw;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.1rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .slide-text {
+            z-index: 10;
+        }
+
+        .slide-title {
+            font-family: var(--font-title);
+            font-size: 3.2rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+            color: #FFFFFF;
+        }
+
+        .slide-subtitle {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .slide-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--accent-red);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            background: rgba(229, 62, 62, 0.1);
+            margin-bottom: 0.6rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 0.3rem;
+            padding: 0.6rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .card h4 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            color: #FFFFFF;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #A0AEC0;
+        }
+
+        .slide-quote {
+            border-left: 3px solid var(--accent-red);
+            padding-left: 0.6rem;
+            margin-top: 1rem;
+            font-style: italic;
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            color: #E2E8F0;
+            opacity: 0.9;
+        }
+
+        .slide-points {
+            list-style: none;
+        }
+
+        .slide-points li {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+            padding-left: 1rem;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        .slide-points li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.7em;
+            width: 0.25rem;
+            height: 0.25rem;
+            background: var(--accent-red);
+            border-radius: 50%;
+        }
+
+        .slide-image {
+            position: relative;
+            aspect-ratio: 16/9;
+            border-radius: 0.3rem;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+        }
+
+        .slide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 封面页特殊样式 */
+        .slide-cover .slide-content {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .slide-cover .slide-title {
+            font-size: 4.5rem;
+        }
+
+        /* 结尾页特殊样式 */
+        .slide-ending .slide-content {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .slide-ending .slide::before {
+            display: none;
+        }
+
+        /* 顶部进度条 */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0.12rem;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-red), rgba(229, 62, 62, 0.6));
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(229, 62, 62, 0.3);
+        }
+
+        .page-indicator {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .page-dot {
+            width: 0.25rem;
+            height: 0.25rem;
+            border-radius: 50%;
+            background: var(--text-light);
+            opacity: 0.2;
+            transition: all 0.3s ease;
+        }
+
+        .page-dot.active {
+            opacity: 1;
+            background: var(--accent-red);
+            transform: scale(1.3);
+        }
+
+        .page-number {
+            position: fixed;
+            left: 2rem;
+            top: 1.5vw;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            opacity: 0.5;
+            z-index: 100;
+        }
+
+        .page-number span {
+            color: var(--accent-red);
+        }
+
+        /* 键盘提示 */
+        .keyboard-hint {
+            position: fixed;
+            right: 2rem;
+            bottom: 40px;
+            font-size: 0.75rem;
+            opacity: 0.3;
+            letter-spacing: 0.1em;
+            z-index: 100;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 40px;
+            }
+
+            .slide-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .slide-title {
+                font-size: 2.5rem;
+            }
+
+            .slide-cover .slide-title {
+                font-size: 3.5rem;
+            }
+
+            .slide::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .slide {
+                padding: 24px;
+            }
+
+            .slide-title {
+                font-size: 2rem;
+            }
+
+            .slide-points li {
+                font-size: 1rem;
+            }
+
+            .page-indicator,
+            .keyboard-hint {
+                display: none;
+            }
+        }
+
+        /* 播客播放器专辑旋转组件 */
+        .podcast-player {
+            position: fixed;
+            top: 2vw;
+            right: 3vw;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(10, 10, 13, 0.8);
+            padding: 0.4rem 1.25rem 0.4rem 0.4rem;
+            border-radius: 2rem;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .podcast-player:hover {
+            background: rgba(20, 20, 25, 0.9);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .podcast-cover-wrapper {
+            width: 2.8rem;
+            height: 2.8rem;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 0.6rem rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* 增加黑胶唱片中心的那个小圆孔 */
+        .podcast-cover-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .podcast-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: spin 8s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .podcast-player.playing .podcast-cover {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .podcast-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .podcast-label {
+            font-size: 0.7rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .podcast-status {
+            font-size: 0.85rem;
+            color: #E2E8F0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 自定义音频播客组件 -->
+    <audio id="podcastAudio" src="inputs/episode-02.mp3"></audio>
+
+    <div class="podcast-player" id="podcastPlayer" onclick="togglePlay()">
+        <div class="podcast-cover-wrapper">
+            <!-- 尝试加载 podcast_cover.png -->
+            <img src="podcast_cover.png" class="podcast-cover" alt="Podcast Cover"
+                onerror="this.src='images/page01.jpg'">
+        </div>
+        <div class="podcast-info">
+            <span class="podcast-label">Echo Room</span>
+            <span class="podcast-status" id="podcastStatus">点击播放</span>
+        </div>
+    </div>
+    <div class="presentation">
+        <div class="slides-container" id="slidesContainer">
+            
+        <div class="slide slide-cover" data-end-time="28.7">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">社会观察</div>
+                    <h1 class="slide-title">精神退休与低欲望社会</h1>
+                    <p class="slide-subtitle">探索当代年轻人「主动离场」背后的深层逻辑</p>
+                    <ul class="slide-points"><li>现象背后的社会诱因</li><li>低欲望状态的影响</li><li>应对困境的实践策略</li></ul>
+                    <div class="card-grid"><div class="card"><h4>核心议题</h4><p>透视社会高压下，年轻人选择低欲望生活方式的生存智慧与挑战。</p></div></div>
+                    <blockquote class="slide-quote">明明世界在高速运转，为什么年轻人却选择了『精神退休』？</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page01.jpg" alt="精神退休与低欲望社会">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="86.93">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">社会分析</div>
+                    <h2 class="slide-title">为何欲望在降低？</h2>
+                    <p class="slide-subtitle">经济与职场的残酷现实</p>
+                    <ul class="slide-points"><li>1280万毕业生与缩编的岗位</li><li>薪资停滞与高昂的一线城市成本</li><li>新技术升级带来的被取代焦虑</li></ul>
+                    <div class="card-grid"><div class="card"><h4>残酷现状</h4><p>经济大环境的变动与职场竞争加剧，使得传统向上的奋斗路径变得拥挤且低效。</p></div></div>
+                    <blockquote class="slide-quote">高学历不再意味着高收入，时代的滤镜正在破碎。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page02.jpg" alt="为何欲望在降低？">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="120.83">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">社会结构</div>
+                    <h2 class="slide-title">漂泊感与家庭结构的重塑</h2>
+                    <p class="slide-subtitle">失去的安全感来源</p>
+                    <ul class="slide-points"><li>远离老家熟人社会，缺乏保障</li><li>传统目标（房/车/育儿）遥不可及</li><li>对传统奋斗叙事的祛魅</li></ul>
+                    <div class="card-grid"><div class="card"><h4>结构性困境</h4><p>家庭资源缺失与高昂的生活成本，让年轻人面对漂泊时缺乏底气，从而选择降低生存欲望。</p></div></div>
+                    <blockquote class="slide-quote">背井离乡的打拼，当支持系统缺失，无力感便成了常态。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page03.jpg" alt="漂泊感与家庭结构的重塑">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="162.6">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">心理观察</div>
+                    <h2 class="slide-title">算法带来的焦虑与反向选择</h2>
+                    <p class="slide-subtitle">互联网如何重塑认知</p>
+                    <ul class="slide-points"><li>社交媒体制造的焦虑循环</li><li>信息茧房与价值认同的分化</li><li>从攀比消费转向越级主义与高性价比</li></ul>
+                    <div class="card-grid"><div class="card"><h4>心态转变</h4><p>互联网让年轻人放弃了对昂贵外在目标的追求，转向通过悦己和性价比来获取内在满足。</p></div></div>
+                    <blockquote class="slide-quote">算法茧房中，攀比带来的焦虑终被『悦己』所取代。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page04.jpg" alt="算法带来的焦虑与反向选择">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="199.0">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">深度反思</div>
+                    <h2 class="slide-title">精神退休的双刃剑</h2>
+                    <p class="slide-subtitle">个人职业发展的代价</p>
+                    <ul class="slide-points"><li>减轻压力的积极一面</li><li>技能停滞与成就感丧失</li><li>陷入自我否定与进退两难</li></ul>
+                    <div class="card-grid"><div class="card"><h4>利弊分析</h4><p>精神退休在保护心理健康的同时，长期来看可能会削弱个人职业竞争力与长期的心理满足感。</p></div></div>
+                    <blockquote class="slide-quote">逃避压力能带来短暂的安宁，但也可能关闭自我成长的窗口。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page05.jpg" alt="精神退休的双刃剑">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="242.5">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">企业与社会</div>
+                    <h2 class="slide-title">职场与社会的连锁反应</h2>
+                    <p class="slide-subtitle">创新动力的降温</p>
+                    <ul class="slide-points"><li>团队创新力的集体下降</li><li>人才流动的减少与心理安全感提升</li><li>激励机制失效与社会保障挑战</li></ul>
+                    <div class="card-grid"><div class="card"><h4>宏观影响</h4><p>年轻人的低欲望倾向正在倒逼企业进行制度改良，同时也向社会提出了对公平与保障的新要求。</p></div></div>
+                    <blockquote class="slide-quote">当激励机制失效，社会的创新齿轮也开始转动迟缓。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page06.jpg" alt="职场与社会的连锁反应">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="327.03">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">自我成长</div>
+                    <h2 class="slide-title">走出困境的个体策略</h2>
+                    <p class="slide-subtitle">拆解目标，重获掌控感</p>
+                    <ul class="slide-points"><li>将大目标拆解为微动作</li><li>记录进步，建立反馈循环</li><li>多元化生活，寻找线下温度</li></ul>
+                    <div class="card-grid"><div class="card"><h4>实践方法</h4><p>通过量化微小成功，寻找个人兴趣点，从而在细碎的生活中找回行动力和归属感。</p></div></div>
+                    <blockquote class="slide-quote">真正的动力，源自于每一次微小进步带来的正向反馈。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page07.jpg" alt="走出困境的个体策略">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-end-time="367.73">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">社会责任</div>
+                    <h2 class="slide-title">重构社会支持系统</h2>
+                    <p class="slide-subtitle">政策与企业的协作</p>
+                    <ul class="slide-points"><li>夯实医疗、住房与教育保障</li><li>推行多元评价标准，宽容探索</li><li>企业弹性工作模式与社区归属感</li></ul>
+                    <div class="card-grid"><div class="card"><h4>社会蓝图</h4><p>通过社会资源支持与制度优化，构建一个能承接年轻人多元选择且充满活力的环境。</p></div></div>
+                    <blockquote class="slide-quote">环境的温度，决定了年轻人热情的复苏程度。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page08.jpg" alt="重构社会支持系统">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide slide-ending" data-end-time="419.8">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <div class="slide-label">结语</div>
+                    <h2 class="slide-title">选择你想要的生活</h2>
+                    <p class="slide-subtitle">总结与前行</p>
+                    <ul class="slide-points"><li>理解而非指责低欲望现象</li><li>平衡心理建设与外部改善</li><li>每个人都有权定义属于自己的成功</li></ul>
+                    <div class="card-grid"><div class="card"><h4>结语</h4><p>时代并没有标准答案，走出困境的唯一途径，是找到属于你自己的节奏。</p></div></div>
+                    <blockquote class="slide-quote">真正的自由，在于你拥有选择生活方式的权利。</blockquote>
+                </div>
+                <div class="slide-image">
+                    <img src="images/page09.jpg" alt="选择你想要的生活">
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- 顶部进度条 -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- 页码 -->
+        <div class="page-number">
+            <span id="currentPage">01</span> / 9
+        </div>
+
+        <!-- 右侧点状进度指示 -->
+        <div class="page-indicator" id="pageIndicator"></div>
+
+        <!-- 键盘提示 -->
+        <!-- <div class="keyboard-hint">
+            ← → 或 滚轮 翻页
+        </div> -->
+    </div>
+
+    <script>
+        const slidesContainer = document.getElementById('slidesContainer');
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const currentPageEl = document.getElementById('currentPage');
+        const pageIndicator = document.getElementById('pageIndicator');
+
+        let currentIndex = 0;
+        const totalSlides = slides.length;
+        let isAnimating = false;
+
+        function createPageIndicators() {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'page-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToSlide(i));
+                pageIndicator.appendChild(dot);
+            }
+        }
+
+        function updatePageIndicators() {
+            const dots = document.querySelectorAll('.page-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        function updatePageNumber() {
+            currentPageEl.textContent = String(currentIndex + 1).padStart(2, '0');
+        }
+
+        function updateProgressBar() {
+            const progress = (currentIndex + 1) / totalSlides * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function goToSlide(index) {
+            if (isAnimating) return;
+            if (index < 0 || index >= totalSlides) return;
+            if (index === currentIndex) return;
+
+            isAnimating = true;
+            currentIndex = index;
+
+            slidesContainer.style.transform = `translateX(-${currentIndex * 100}vw)`;
+
+            updatePageNumber();
+            updatePageIndicators();
+            updateProgressBar();
+
+            setTimeout(() => {
+                isAnimating = false;
+            }, 600);
+        }
+
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                goToSlide(currentIndex + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                goToSlide(currentIndex - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        let wheelTimeout;
+        slidesContainer.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                if (e.deltaY > 0) {
+                    nextSlide();
+                } else if (e.deltaY < 0) {
+                    prevSlide();
+                }
+            }, 50);
+        }, { passive: false });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        slidesContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        slidesContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        }
+
+        createPageIndicators();
+        updatePageNumber();
+        updateProgressBar();
+
+        // 播客播放器交互逻辑
+        const podcastPlayer = document.getElementById('podcastPlayer');
+        const podcastAudio = document.getElementById('podcastAudio');
+        const podcastStatus = document.getElementById('podcastStatus');
+
+        function togglePlay() {
+            if (podcastAudio.paused) {
+                podcastAudio.play();
+            } else {
+                podcastAudio.pause();
+            }
+        }
+
+        if (podcastAudio) {
+            podcastAudio.addEventListener('play', () => {
+                podcastPlayer.classList.add('playing');
+                podcastStatus.textContent = '播放中...';
+            });
+
+            podcastAudio.addEventListener('pause', () => {
+                podcastPlayer.classList.remove('playing');
+                podcastStatus.textContent = '已暂停';
+            });
+
+            // 基于音频时间的自动翻页逻辑
+            podcastAudio.addEventListener('timeupdate', () => {
+                const currentTime = podcastAudio.currentTime;
+                const currentSlide = slides[currentIndex];
+                const endTimeStr = currentSlide.getAttribute('data-end-time');
+                if (endTimeStr) {
+                    const endTime = parseFloat(endTimeStr);
+                    // 增加 0.1 秒容差或者严格的大于等于，如果当前时间超过这页规定的结束时间，就翻页
+                    if (currentTime >= endTime && currentIndex < totalSlides - 1) {
+                        nextSlide();
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
